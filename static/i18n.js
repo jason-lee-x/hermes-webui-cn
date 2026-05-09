@@ -621,6 +621,39 @@ const LOCALES = {
     insights_model_share: 'Share',
     insights_no_usage_data: 'No usage data yet',
     insights_footer: 'Showing data from the last {days} days',
+    insights_range_7d: '7 days',
+    insights_range_30d: '30 days',
+    insights_range_90d: '90 days',
+    insights_range_365d: '365 days',
+    system_health_title: 'System health',
+    system_health_sub: 'Current VPS resource usage',
+    system_health_loading: 'Loading…',
+    system_health_status_partial: 'Partial',
+    system_health_status_live: 'Live',
+    system_health_status_unavailable: 'Unavailable',
+    system_health_foot: 'Live snapshot only; historical resource charts can build on this surface later.',
+    llm_wiki_title: 'LLM Wiki',
+    llm_wiki_sub: 'Knowledge-base observability',
+    llm_wiki_badge_available: 'Available',
+    llm_wiki_badge_error: 'Error',
+    llm_wiki_badge_empty: 'Empty',
+    llm_wiki_badge_unavailable: 'Unavailable',
+    llm_wiki_status_ready: 'LLM Wiki is configured and page metadata is visible without exposing wiki content.',
+    llm_wiki_status_empty: 'LLM Wiki exists but has no entity, concept, comparison, or query pages yet.',
+    llm_wiki_status_error: 'Unable to inspect LLM Wiki status',
+    llm_wiki_status_missing: 'No LLM Wiki directory was found. Set WIKI_PATH or skills.config.wiki.path to enable status visibility.',
+    llm_wiki_field_enabled: 'Enabled',
+    llm_wiki_field_entries: 'Entries',
+    llm_wiki_field_pages: 'Pages',
+    llm_wiki_field_raw_files: 'raw/ files',
+    llm_wiki_field_last_updated: 'Last updated',
+    llm_wiki_field_last_writer: 'Last writer',
+    llm_wiki_value_yes: 'Yes',
+    llm_wiki_value_no: 'No',
+    llm_wiki_value_not_available: 'Not available',
+    llm_wiki_toggle_available: 'Toggle available from configured Hermes Agent setting.',
+    llm_wiki_toggle_unavailable: 'No stable LLM Wiki on/off config flag was detected, so this panel is read-only.',
+    llm_wiki_docs_link: 'Docs',
     workspace_desc: 'Add and switch workspaces for your sessions.',
     session_meta_messages: (n) => `${n} msg${n === 1 ? '' : 's'}`,
     session_meta_children: (n) => `${n} child${n === 1 ? '' : 'ren'}`,
@@ -5966,9 +5999,9 @@ const LOCALES = {
     checkpoint_restored: 'Checkpoint restored',  // TODO: translate
     checkpoint_title: 'Checkpoints',  // TODO: translate
     checkpoint_view_diff: 'View diff',  // TODO: translate
-    insights_activity_by_day: 'Activity by Day',  // TODO: translate
-    insights_activity_by_hour: 'Activity by Hour',  // TODO: translate
-    insights_cost: 'Estimated Cost',  // TODO: translate
+    insights_activity_by_day: '按日活跃度',
+    insights_activity_by_hour: '按小时活跃度',
+    insights_cost: '预估成本',
     insights_daily_tokens: '每日 Token',
     insights_model_name: '模型',
     insights_model_sessions: '会话',
@@ -5976,18 +6009,51 @@ const LOCALES = {
     insights_model_cost: '成本',
     insights_model_share: '占比',
     insights_no_usage_data: '暂无用量数据',
-    insights_footer: 'Showing data from the last {days} days',  // TODO: translate
-    insights_input_tokens: 'Input',  // TODO: translate
-    insights_messages: 'Messages',  // TODO: translate
-    insights_models: 'Models',  // TODO: translate
+    insights_footer: '显示最近 {days} 天的数据',
+    insights_input_tokens: '输入',
+    insights_messages: '消息',
+    insights_models: '模型',
     insights_no_cost: 'N/A',  // TODO: translate
-    insights_output_tokens: 'Output',  // TODO: translate
-    insights_peak_hour: 'Peak: {hour}',  // TODO: translate
-    insights_sessions: 'Sessions',  // TODO: translate
-    insights_title: 'Usage Analytics',  // TODO: translate
-    insights_token_breakdown: 'Token Breakdown',  // TODO: translate
-    insights_tokens: 'Tokens',  // TODO: translate
-    insights_total: 'Total',  // TODO: translate
+    insights_output_tokens: '输出',
+    insights_peak_hour: '高峰：{hour}',
+    insights_sessions: '会话',
+    insights_title: '使用统计',
+    insights_token_breakdown: 'Token 拆分',
+    insights_tokens: 'Token 数',
+    insights_total: '合计',
+    insights_range_7d: '7 天',
+    insights_range_30d: '30 天',
+    insights_range_90d: '90 天',
+    insights_range_365d: '365 天',
+    system_health_title: '系统健康',
+    system_health_sub: '当前 VPS 资源使用情况',
+    system_health_loading: '加载中…',
+    system_health_status_partial: '部分可用',
+    system_health_status_live: '实时',
+    system_health_status_unavailable: '不可用',
+    system_health_foot: '仅实时快照；后续可基于此面板构建历史资源图表。',
+    llm_wiki_title: 'LLM Wiki',
+    llm_wiki_sub: '知识库观测',
+    llm_wiki_badge_available: '可用',
+    llm_wiki_badge_error: '错误',
+    llm_wiki_badge_empty: '为空',
+    llm_wiki_badge_unavailable: '不可用',
+    llm_wiki_status_ready: 'LLM Wiki 已配置，页面元数据可见而不暴露 wiki 正文内容。',
+    llm_wiki_status_empty: 'LLM Wiki 存在，但尚无实体、概念、对比或查询类页面。',
+    llm_wiki_status_error: '无法获取 LLM Wiki 状态',
+    llm_wiki_status_missing: '未找到 LLM Wiki 目录。请设置 WIKI_PATH 或 skills.config.wiki.path 以启用状态查看。',
+    llm_wiki_field_enabled: '启用',
+    llm_wiki_field_entries: '条目',
+    llm_wiki_field_pages: '页面',
+    llm_wiki_field_raw_files: 'raw/ 文件',
+    llm_wiki_field_last_updated: '最后更新',
+    llm_wiki_field_last_writer: '最后写入者',
+    llm_wiki_value_yes: '是',
+    llm_wiki_value_no: '否',
+    llm_wiki_value_not_available: '不可用',
+    llm_wiki_toggle_available: '已通过 Hermes Agent 配置启用切换。',
+    llm_wiki_toggle_unavailable: '未检测到稳定的 LLM Wiki 启用/禁用配置项，此面板为只读。',
+    llm_wiki_docs_link: '文档',
     settings_desc_api_redact: 'Self-hosted users can disable for transparency (not recommended for shared instances).',  // TODO: translate
     settings_label_api_redact: 'Redact sensitive data in API responses',  // TODO: translate
     voice_error: 'Voice not supported in this browser',  // TODO: translate
